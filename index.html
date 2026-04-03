@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Ana Lima | Psicóloga Clínica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde: #6B8F71;
+      --verde-claro: #A8C5A0;
+      --verde-suave: #EAF2EB;
+      --bege: #F7F3EE;
+      --marrom: #5C4A3A;
+      --cinza: #6B7280;
+      --branco: #FFFFFF;
+      --sombra: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #333; background: var(--branco); }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(107,143,113,0.15);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--verde); font-weight: 700; }
+    .logo span { color: var(--marrom); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--cinza); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--verde); }
+    .nav-cta {
+      background: var(--verde); color: white; border: none;
+      padding: 0.6rem 1.4rem; border-radius: 50px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: background .2s; text-decoration: none;
+    }
+    .nav-cta:hover { background: #587560; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bege) 0%, var(--verde-suave) 60%, #d4e8d1 100%);
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      gap: 4rem;
+    }
+    .hero-text { flex: 1; max-width: 560px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(107,143,113,0.15); color: var(--verde);
+      padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-text h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.2; color: var(--marrom); margin-bottom: 1.2rem; }
+    .hero-text h1 span { color: var(--verde); }
+    .hero-text p { font-size: 1.05rem; line-height: 1.8; color: var(--cinza); margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--verde); color: white; padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all .2s; box-shadow: 0 4px 15px rgba(107,143,113,0.35);
+    }
+    .btn-primary:hover { background: #587560; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--verde); padding: 0.9rem 2rem;
+      border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+      border: 2px solid var(--verde); text-decoration: none; transition: all .2s;
+    }
+    .btn-secondary:hover { background: var(--verde-suave); }
+
+    .hero-img { flex: 1; display: flex; justify-content: center; align-items: center; }
+    .hero-card {
+      background: white; border-radius: 24px; padding: 2.5rem;
+      box-shadow: var(--sombra); max-width: 340px; width: 100%;
+      text-align: center; position: relative;
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde));
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: white;
+    }
+    .hero-card h3 { font-size: 1.3rem; color: var(--marrom); margin-bottom: 0.3rem; }
+    .hero-card .crp { color: var(--cinza); font-size: 0.82rem; margin-bottom: 1rem; }
+    .stats { display: flex; justify-content: space-around; border-top: 1px solid #eee; padding-top: 1.2rem; margin-top: 1rem; }
+    .stat-item .num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--verde); font-weight: 700; }
+    .stat-item .label { font-size: 0.72rem; color: var(--cinza); }
+    .badge-online {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: #ecfdf5; color: #059669; font-size: 0.72rem;
+      padding: 0.25rem 0.7rem; border-radius: 50px; font-weight: 600;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .badge-online::before { content: ''; width: 6px; height: 6px; background: #059669; border-radius: 50%; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block; background: var(--verde-suave); color: var(--verde);
+      padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.78rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem;
+    }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--marrom); margin-bottom: 1rem; }
+    .section-sub { font-size: 1rem; color: var(--cinza); line-height: 1.8; max-width: 560px; margin-bottom: 3rem; }
+
+    /* ===== SOBRE ===== */
+    #sobre {
+      background: var(--branco);
+      display: flex; gap: 5rem; align-items: center;
+    }
+    .sobre-img { flex: 1; }
+    .sobre-img-box {
+      background: linear-gradient(135deg, var(--verde-suave) 0%, var(--verde-claro) 100%);
+      border-radius: 24px; height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; position: relative; overflow: hidden;
+    }
+    .sobre-img-box::after {
+      content: ''; position: absolute; bottom: -20px; right: -20px;
+      width: 120px; height: 120px; background: var(--verde); opacity: 0.15; border-radius: 50%;
+    }
+    .sobre-text { flex: 1; }
+    .sobre-text p { color: var(--cinza); line-height: 1.9; margin-bottom: 1.2rem; }
+    .sobre-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .chip {
+      background: var(--verde-suave); color: var(--verde);
+      padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* ===== SERVIÇOS ===== */
+    #servicos { background: var(--bege); text-align: center; }
+    .servicos-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 1rem;
+    }
+    .servico-card {
+      background: white; border-radius: 20px; padding: 2rem 1.5rem;
+      box-shadow: var(--sombra); transition: transform .2s;
+      text-align: left;
+    }
+    .servico-card:hover { transform: translateY(-4px); }
+    .servico-icon {
+      width: 56px; height: 56px; background: var(--verde-suave); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .servico-card h3 { font-size: 1.1rem; color: var(--marrom); margin-bottom: 0.6rem; }
+    .servico-card p { font-size: 0.88rem; color: var(--cinza); line-height: 1.7; }
+    .servico-tag {
+      display: inline-block; margin-top: 1rem;
+      background: var(--verde-suave); color: var(--verde);
+      font-size: 0.75rem; padding: 0.25rem 0.8rem; border-radius: 50px; font-weight: 600;
+    }
+
+    /* ===== DEPOIMENTOS ===== */
+    #depoimentos { background: white; }
+    .dep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .dep-card {
+      background: var(--bege); border-radius: 20px; padding: 2rem;
+      position: relative; border-left: 4px solid var(--verde);
+    }
+    .dep-card::before {
+      content: '"'; font-family: 'Playfair Display', serif; font-size: 4rem;
+      color: var(--verde-claro); position: absolute; top: 0.5rem; left: 1.2rem;
+      line-height: 1;
+    }
+    .dep-card p { color: var(--cinza); line-height: 1.8; font-size: 0.92rem; margin-top: 1.2rem; }
+    .dep-autor { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.5rem; }
+    .dep-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde));
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white;
+    }
+    .dep-nome { font-weight: 600; font-size: 0.88rem; color: var(--marrom); }
+    .dep-info { font-size: 0.75rem; color: var(--cinza); }
+    .estrelas { color: #F59E0B; font-size: 0.9rem; margin-top: 0.2rem; }
+
+    /* ===== CONTATO ===== */
+    #contato {
+      background: linear-gradient(135deg, var(--verde) 0%, #4a7050 100%);
+      display: flex; gap: 4rem; align-items: flex-start;
+    }
+    .contato-text { flex: 1; }
+    .contato-text .section-tag { background: rgba(255,255,255,0.2); color: white; }
+    .contato-text .section-title { color: white; }
+    .contato-text .section-sub { color: rgba(255,255,255,0.8); }
+    .contato-infos { display: flex; flex-direction: column; gap: 1rem; }
+    .contato-item { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+    .contato-item-icon {
+      width: 42px; height: 42px; background: rgba(255,255,255,0.15);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contato-form { flex: 1; background: white; border-radius: 24px; padding: 2.5rem; box-shadow: var(--sombra); }
+    .contato-form h3 { font-size: 1.4rem; color: var(--marrom); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--marrom); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #E5E7EB;
+      border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border .2s; color: #333;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--verde); }
+    .form-group textarea { resize: none; height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; background: var(--verde); color: white; border: none;
+      padding: 1rem; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: background .2s; margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: #587560; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--marrom); color: rgba(255,255,255,0.7);
+      text-align: center; padding: 2rem 5%; font-size: 0.85rem;
+    }
+    footer span { color: var(--verde-claro); }
+
+    /* ===== WHATSAPP BUTTON ===== */
+    .whatsapp-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      background: #25D366; color: white;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform .2s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); }
+    .whatsapp-tooltip {
+      position: fixed; bottom: 2.5rem; right: 5rem; z-index: 200;
+      background: #111; color: white; padding: 0.4rem 0.9rem;
+      border-radius: 8px; font-size: 0.8rem; white-space: nowrap;
+      opacity: 0; transition: opacity .2s; pointer-events: none;
+    }
+    .whatsapp-btn:hover ~ .whatsapp-tooltip { opacity: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      #hero { flex-direction: column; text-align: center; }
+      .hero-btns { justify-content: center; }
+      #sobre { flex-direction: column; }
+      #contato { flex-direction: column; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Dra. <span>Ana Lima</span></div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Agendar Consulta</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Psicóloga Clínica • CRP 06/12345</div>
+      <h1>Cuidar da sua <span>saúde mental</span> é o maior investimento que você pode fazer</h1>
+      <p>Ofereço um espaço seguro, acolhedor e sem julgamentos para você se reconectar com sua essência e construir uma vida com mais equilíbrio e bem-estar.</p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-primary">📅 Agendar Consulta</a>
+        <a href="#sobre" class="btn-secondary">Conhecer mais</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="hero-card">
+        <div class="badge-online">Atendendo Online</div>
+        <div class="avatar">👩‍⚕️</div>
+        <h3>Dra. Ana Lima</h3>
+        <p class="crp">Psicóloga Clínica • CRP 06/12345</p>
+        <p style="font-size:0.82rem;color:var(--cinza);">Especialista em Terapia Cognitivo-Comportamental</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">8+</div>
+            <div class="label">Anos de exp.</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">500+</div>
+            <div class="label">Pacientes</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">4.9⭐</div>
+            <div class="label">Avaliação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre-img">
+      <div class="sobre-img-box">🌿</div>
+    </div>
+    <div class="sobre-text">
+      <div class="section-tag">Sobre mim</div>
+      <h2 class="section-title">Uma jornada de cuidado e escuta</h2>
+      <p>Sou psicóloga clínica com mais de 8 anos de experiência, formada pela USP e especialista em Terapia Cognitivo-Comportamental (TCC). Minha abordagem combina técnicas baseadas em evidências com um olhar humanizado e empático.</p>
+      <p>Acredito que cada pessoa carrega uma história única, e meu papel é ajudá-la a compreendê-la com mais clareza, compaixão e autonomia. Atendo presencialmente em São Paulo e online para todo o Brasil.</p>
+      <div class="sobre-chips">
+        <span class="chip">🧠 TCC</span>
+        <span class="chip">💚 Mindfulness</span>
+        <span class="chip">🎓 Pós-graduada USP</span>
+        <span class="chip">💻 Atendimento Online</span>
+        <span class="chip">🌍 Todo o Brasil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="section-tag">O que ofereço</div>
+    <h2 class="section-title">Serviços & Especialidades</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">Atendimento personalizado para diferentes momentos da vida, sempre com ética, sigilo e cuidado.</p>
+    <div class="servicos-grid">
+      <div class="servico-card">
+        <div class="servico-icon">😰</div>
+        <h3>Ansiedade & Pânico</h3>
+        <p>Tratamento especializado para transtornos de ansiedade, síndrome do pânico e fobias, com técnicas comprovadas de TCC.</p>
+        <span class="servico-tag">Presencial & Online</span>
+      </div>
+      <div class="servico-card">
+        <div class="servico-icon">💔</div>
+        <h3>Depressão & Autoestima</h3>
+        <p>Acompanhamento terapêutico para quadros depressivos, baixa autoestima e dificuldades emocionais do dia a dia.</p>
+        <span class="servico-tag">Presencial & Online</span>
+      </div>
+      <div class="servico-card">
+        <div class="servico-icon">💑</div>
+        <h3>Terapia de Casal</h3>
+        <p>Espaço para casais trabalharem comunicação, conflitos e resgatar a conexão emocional no relacionamento.</p>
+        <span class="servico-tag">Presencial</span>
+      </div>
+      <div class="servico-card">
+        <div class="servico-icon">🏢</div>
+        <h3>Psicologia Organizacional</h3>
+        <p>Suporte para questões profissionais como burnout, estresse no trabalho, liderança e transições de carreira.</p>
+        <span class="servico-tag">Online</span>
+      </div>
+      <div class="servico-card">
+        <div class="servico-icon">🌙</div>
+        <h3>Insônia & Estresse</h3>
+        <p>Técnicas de regulação emocional e mindfulness para melhorar a qualidade do sono e reduzir o estresse crônico.</p>
+        <span class="servico-tag">Presencial & Online</span>
+      </div>
+      <div class="servico-card">
+        <div class="servico-icon">🧒</div>
+        <h3>Terapia Infantil</h3>
+        <p>Atendimento lúdico e especializado para crianças com dificuldades emocionais, comportamentais e de aprendizagem.</p>
+        <span class="servico-tag">Presencial</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="section-tag">Depoimentos</div>
+    <h2 class="section-title">O que dizem meus pacientes</h2>
+    <p class="section-sub">Histórias reais de pessoas que transformaram suas vidas através da terapia.</p>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <p>A Dra. Ana mudou completamente minha perspectiva de vida. Cheguei no fundo do poço com ansiedade e hoje consigo viver com muito mais leveza. Recomendo de olhos fechados!</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">M</div>
+          <div>
+            <div class="dep-nome">Mariana C.</div>
+            <div class="dep-info">Paciente há 2 anos</div>
+            <div class="estrelas">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <p>Nunca pensei que a terapia online funcionaria tão bem. As sessões com a Dra. Ana são incríveis — ela sabe exatamente como nos fazer sentir seguros para falar sobre qualquer coisa.</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">R</div>
+          <div>
+            <div class="dep-nome">Roberto S.</div>
+            <div class="dep-info">Paciente online há 1 ano</div>
+            <div class="estrelas">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <p>Passei por uma depressão muito séria e o acompanhamento da Dra. Ana foi fundamental para minha recuperação. Profissional excepcional, humana e extremamente competente.</p>
+        <div class="dep-autor">
+          <div class="dep-avatar">J</div>
+          <div>
+            <div class="dep-nome">Juliana M.</div>
+            <div class="dep-info">Paciente há 8 meses</div>
+            <div class="estrelas">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="contato-text">
+      <div class="section-tag">Agendar Consulta</div>
+      <h2 class="section-title">Dê o primeiro passo</h2>
+      <p class="section-sub">Preencha o formulário e entrarei em contato em até 24 horas para agendarmos sua primeira sessão.</p>
+      <div class="contato-infos">
+        <div class="contato-item">
+          <div class="contato-item-icon">📍</div>
+          Av. Paulista, 1000 — São Paulo, SP
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">📱</div>
+          (11) 99999-8888
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">✉️</div>
+          dra.analima@psicologia.com.br
+        </div>
+        <div class="contato-item">
+          <div class="contato-item-icon">🕐</div>
+          Seg–Sex: 8h às 20h | Sáb: 8h às 13h
+        </div>
+      </div>
+    </div>
+    <div class="contato-form">
+      <h3>Agendar minha consulta</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" />
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="tel" placeholder="(11) 99999-9999" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Tipo de atendimento</label>
+        <select>
+          <option value="">Selecione...</option>
+          <option>Consulta individual — Presencial</option>
+          <option>Consulta individual — Online</option>
+          <option>Terapia de Casal</option>
+          <option>Terapia Infantil</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Conte um pouco sobre o que está sentindo..."></textarea>
+      </div>
+      <button class="btn-submit">📅 Solicitar Agendamento</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>Dra. Ana Lima</span> — Psicóloga Clínica | CRP 06/12345 | Todos os direitos reservados</p>
+    <p style="margin-top:0.4rem;font-size:0.78rem;">Site desenvolvido com 💚 | São Paulo, SP</p>
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+  <a href="https://wa.me/5511999998888" target="_blank" class="whatsapp-btn" title="Falar no WhatsApp">💬</a>
+  <div class="whatsapp-tooltip">Falar no WhatsApp</div>
+
+</body>
+</html>
